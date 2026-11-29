@@ -76,7 +76,7 @@ public class StudentController {
                 .orElse(0.0);
 
         long honorsCount = all.stream()
-                .filter(s -> s.getGpa() != null && s.getGpa() >= 3.9)
+                .filter(s -> s.getGpa() != null && s.getGpa() >= 9.0)
                 .count();
 
         Map<String, Object> stats = new HashMap<>();
@@ -105,7 +105,7 @@ public class StudentController {
             s.setStatus("Active");
         }
         if (s.getGpa() == null) {
-            s.setGpa(3.75);
+            s.setGpa(8.50);
         }
         Student saved = repo.save(s);
         return new ResponseEntity<>(saved, HttpStatus.CREATED);

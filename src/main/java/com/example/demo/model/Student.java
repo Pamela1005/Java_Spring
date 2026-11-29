@@ -53,7 +53,7 @@ public class Student {
 
     // Backwards-compatible constructor
     public Student(String name, String course, Integer age) {
-        this(name, name.toLowerCase().replace(" ", ".") + "@university.edu", course, age, 3.8, "Java, Spring Boot", "Active", "https://github.com", "#6366f1");
+        this(name, name.toLowerCase().replace(" ", ".") + "@university.edu", course, age, 9.2, "Java, Spring Boot", "Active", "https://github.com", "#6366f1");
     }
 
     // Getters and Setters

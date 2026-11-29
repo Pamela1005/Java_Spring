@@ -550,13 +550,13 @@ public class HomeController {
                         </div>
                         <div class="stat-card">
                             <div class="stat-title">Average GPA</div>
-                            <div class="stat-value" id="stat-gpa">3.88</div>
-                            <div class="stat-sub">Top 5% percentile</div>
+                            <div class="stat-value" id="stat-gpa">9.45</div>
+                            <div class="stat-sub">Scale: 10.0 Max</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-title">Honors Scholars</div>
                             <div class="stat-value" id="stat-honors">5</div>
-                            <div class="stat-sub">GPA &ge; 3.90</div>
+                            <div class="stat-sub">GPA &ge; 9.0 / 10.0</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-title">Security Status</div>
@@ -659,8 +659,8 @@ public class HomeController {
                                     <input type="number" id="age" value="22" min="16" max="99" required>
                                 </div>
                                 <div class="form-group">
-                                    <label>GPA</label>
-                                    <input type="number" step="0.01" id="gpa" value="3.85" min="0" max="4.0" required>
+                                    <label>GPA (out of 10.0)</label>
+                                    <input type="number" step="0.01" id="gpa" value="9.20" min="0" max="10.0" required>
                                 </div>
                             </div>
                             <div class="form-group">
@@ -801,7 +801,7 @@ public class HomeController {
                         if (students.length > 0) {
                             const avg = students.reduce((acc, s) => acc + (s.gpa || 0), 0) / students.length;
                             document.getElementById('stat-gpa').textContent = avg.toFixed(2);
-                            const honors = students.filter(s => s.gpa >= 3.9).length;
+                            const honors = students.filter(s => s.gpa >= 9.0).length;
                             document.getElementById('stat-honors').textContent = honors;
                         }
                     }
@@ -835,7 +835,7 @@ public class HomeController {
                                             </div>
                                         </div>
                                         <div class="meta-row">
-                                            <span class="gpa-pill">&#x2605; ${s.gpa ? s.gpa.toFixed(2) : '3.80'} GPA</span>
+                                            <span class="gpa-pill">&#x2605; ${s.gpa ? s.gpa.toFixed(2) : '9.00'} / 10 GPA</span>
                                             <span class="status-pill">${escapeHtml(s.status || 'Active')}</span>
                                             <span style="color: var(--text-muted);">${s.age} yrs</span>
                                         </div>
