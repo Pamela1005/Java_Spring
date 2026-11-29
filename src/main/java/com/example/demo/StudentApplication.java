@@ -7,6 +7,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
+import java.util.List;
+
 @SpringBootApplication
 public class StudentApplication {
 
@@ -14,7 +16,8 @@ public class StudentApplication {
         SpringApplication.run(StudentApplication.class, args);
         System.out.println("==================================================");
         System.out.println(" Student Management Spring + Hibernate API Started!");
-        System.out.println(" Base URL:   http://localhost:8080/students");
+        System.out.println(" Dashboard:  http://localhost:8080/");
+        System.out.println(" Students:   http://localhost:8080/students");
         System.out.println(" H2 Console: http://localhost:8080/h2-console");
         System.out.println("==================================================");
     }
@@ -23,10 +26,121 @@ public class StudentApplication {
     public CommandLineRunner initDatabase(StudentRepository repo) {
         return args -> {
             if (repo.count() == 0) {
-                repo.save(new Student("Alex Vance", "Computer Science", 22));
-                repo.save(new Student("Priya Sharma", "Artificial Intelligence", 21));
-                repo.save(new Student("Marcus Chen", "Cloud Computing", 23));
-                System.out.println(">> Sample students initialized in database successfully!");
+                List<Student> initialStudents = List.of(
+                    new Student(
+                        "Alex Vance",
+                        "alex.vance@mit.edu",
+                        "Artificial Intelligence",
+                        22,
+                        3.95,
+                        "PyTorch, LLMs, Computer Vision, Python, Java",
+                        "Honor Roll",
+                        "https://github.com/alexvance",
+                        "#6366f1"
+                    ),
+                    new Student(
+                        "Priya Sharma",
+                        "priya.sharma@stanford.edu",
+                        "Full-Stack Engineering",
+                        21,
+                        3.91,
+                        "Java, Spring Boot, React, TypeScript, Docker",
+                        "Interning at Google",
+                        "https://github.com/priyasharma",
+                        "#ec4899"
+                    ),
+                    new Student(
+                        "Marcus Chen",
+                        "marcus.chen@berkeley.edu",
+                        "Cloud & Distributed Systems",
+                        23,
+                        3.88,
+                        "Kubernetes, AWS, Go, Microservices, Terraform",
+                        "Active",
+                        "https://github.com/marcuschen",
+                        "#3b82f6"
+                    ),
+                    new Student(
+                        "Elena Rostova",
+                        "elena.rostova@oxford.ac.uk",
+                        "Cybersecurity & Cryptography",
+                        22,
+                        3.98,
+                        "Ethical Hacking, Cryptography, Rust, Network Security",
+                        "Research Fellow",
+                        "https://github.com/elenarostova",
+                        "#10b981"
+                    ),
+                    new Student(
+                        "David Okafor",
+                        "david.okafor@harvard.edu",
+                        "Data Science & Analytics",
+                        24,
+                        3.76,
+                        "SQL, Spark, Python, Tableau, Machine Learning",
+                        "Active",
+                        "https://github.com/davidokafor",
+                        "#f59e0b"
+                    ),
+                    new Student(
+                        "Aria Takahashi",
+                        "aria.takahashi@u-tokyo.ac.jp",
+                        "Quantum Computing",
+                        21,
+                        3.94,
+                        "Qiskit, Quantum Algorithms, Linear Algebra, C++",
+                        "Honor Roll",
+                        "https://github.com/ariatakahashi",
+                        "#8b5cf6"
+                    ),
+                    new Student(
+                        "Sophia Martinez",
+                        "sophia.martinez@cmu.edu",
+                        "Robotics & Embedded Systems",
+                        23,
+                        3.82,
+                        "ROS 2, C++, Embedded C, Computer Vision, RTOS",
+                        "Interning at Tesla",
+                        "https://github.com/sophiamartinez",
+                        "#14b8a6"
+                    ),
+                    new Student(
+                        "Lucas Becker",
+                        "lucas.becker@tum.de",
+                        "High-Performance Computing",
+                        25,
+                        3.89,
+                        "CUDA, GPU Acceleration, OpenMP, MPI, C++20",
+                        "Active",
+                        "https://github.com/lucasbecker",
+                        "#ef4444"
+                    ),
+                    new Student(
+                        "Ananya Patel",
+                        "ananya.patel@cam.ac.uk",
+                        "Bioinformatics & Computational Biology",
+                        22,
+                        3.96,
+                        "Genomics, Biopython, R, Deep Learning, Statistics",
+                        "Research Fellow",
+                        "https://github.com/ananyapatel",
+                        "#d946ef"
+                    ),
+                    new Student(
+                        "Liam O'Connor",
+                        "liam.oconnor@tcd.ie",
+                        "FinTech & Blockchain Engineering",
+                        23,
+                        3.79,
+                        "Solidity, Ethereum, Smart Contracts, Go, Java",
+                        "Active",
+                        "https://github.com/liamoconnor",
+                        "#f97316"
+                    )
+                );
+
+                repo.saveAll(initialStudents);
+                System.out.println(">> Seeded " + initialStudents.size() + " rich student profiles into database successfully!");
             }
         };
     }
