@@ -88,9 +88,12 @@ Click the **Deploy to Render** button above, or:
 | Method | Endpoint | Header Required | Description |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/api/auth/login` | None | Sign in (`admin` / `admin123`) to receive token |
-| `POST` | `/students` | `X-Admin-Token: <token>` | Enroll a new student |
-| `PUT` | `/students/{id}` | `X-Admin-Token: <token>` | Update an existing student |
-| `DELETE` | `/students/{id}` | `X-Admin-Token: <token>` | Delete a student |
+| `GET` | `/api/admin/system-info` | `X-Admin-Token` | Diagnostic telemetry (JVM memory, DB status) |
+| `GET` | `/api/admin/endpoints` | `X-Admin-Token` | Complete endpoints catalog with security levels |
+| `POST` | `/students` | `X-Admin-Token` | Enroll a new student |
+| `PUT` | `/students/{id}` | `X-Admin-Token` | Update an existing student |
+| `DELETE` | `/students/{id}` | `X-Admin-Token` | Delete a student |
+| `POST` | `/api/auth/logout` | `X-Admin-Token` | Terminate and invalidate active admin session |
 
 ### Admin Login Example (cURL)
 ```bash

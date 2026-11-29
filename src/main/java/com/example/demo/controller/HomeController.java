@@ -244,7 +244,7 @@ public class HomeController {
                     }
                     .btn-secondary {
                         background: rgba(255, 255, 255, 0.05);
-                        border: 1fr solid var(--border);
+                        border: 1px solid var(--border);
                         color: var(--text);
                         padding: 10px 16px;
                         border-radius: 8px;
@@ -472,43 +472,185 @@ public class HomeController {
                         color: #fbbf24;
                         margin-bottom: 16px;
                     }
-                    /* API Reference Box */
+                    /* =========================================================
+                       REST API Console & Admin Section Styles
+                       ========================================================= */
                     .api-box {
                         margin-top: 48px;
                         background: var(--bg-card);
                         border: 1px solid var(--border);
                         border-radius: 16px;
-                        padding: 24px;
+                        padding: 26px;
                     }
-                    .api-box h2 {
-                        font-size: 18px;
-                        margin-bottom: 12px;
+                    .api-box-header {
                         display: flex;
                         align-items: center;
                         justify-content: space-between;
+                        flex-wrap: wrap;
+                        gap: 12px;
+                        margin-bottom: 20px;
                     }
-                    .api-endpoints-list {
-                        display: grid;
-                        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-                        gap: 10px;
+                    .api-tabs {
+                        display: flex;
+                        gap: 8px;
                     }
-                    .api-link {
-                        background: rgba(0, 0, 0, 0.3);
+                    .api-tab-btn {
+                        background: rgba(255, 255, 255, 0.04);
                         border: 1px solid var(--border);
-                        padding: 10px 14px;
+                        color: var(--text-muted);
+                        padding: 8px 16px;
                         border-radius: 8px;
-                        text-decoration: none;
-                        display: flex;
-                        align-items: center;
-                        justify-content: space-between;
-                        color: #cbd5e1;
-                        font-family: 'JetBrains Mono', monospace;
-                        font-size: 12px;
+                        cursor: pointer;
+                        font-size: 13px;
+                        font-weight: 600;
                         transition: all 0.2s;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
                     }
-                    .api-link:hover {
+                    .api-tab-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.2); }
+                    .api-tab-btn.active {
+                        background: rgba(245, 158, 11, 0.15);
+                        border-color: #f59e0b;
+                        color: #fbbf24;
+                    }
+                    .api-tab-btn.public-tab.active {
+                        background: rgba(99, 102, 241, 0.15);
                         border-color: var(--primary);
                         color: #fff;
+                    }
+                    .endpoints-container {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 12px;
+                    }
+                    .endpoint-card {
+                        background: rgba(0, 0, 0, 0.4);
+                        border: 1px solid var(--border);
+                        border-radius: 10px;
+                        padding: 14px 18px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 16px;
+                        flex-wrap: wrap;
+                        transition: all 0.2s;
+                    }
+                    .endpoint-card:hover {
+                        border-color: rgba(255, 255, 255, 0.16);
+                        background: rgba(0, 0, 0, 0.5);
+                    }
+                    .endpoint-card.admin-card {
+                        border-left: 3px solid #f59e0b;
+                    }
+                    .endpoint-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 14px;
+                        flex-wrap: wrap;
+                    }
+                    .method-badge {
+                        font-family: 'JetBrains Mono', monospace;
+                        font-weight: 800;
+                        font-size: 11px;
+                        padding: 4px 8px;
+                        border-radius: 6px;
+                        letter-spacing: 0.05em;
+                    }
+                    .method-get { background: #0369a1; color: #e0f2fe; }
+                    .method-post { background: #15803d; color: #dcfce7; }
+                    .method-put { background: #b45309; color: #fef3c7; }
+                    .method-delete { background: #b91c1c; color: #fee2e2; }
+                    .endpoint-path {
+                        font-family: 'JetBrains Mono', monospace;
+                        font-size: 13px;
+                        color: #f3f4f6;
+                        font-weight: 600;
+                    }
+                    .header-pill {
+                        background: rgba(245, 158, 11, 0.1);
+                        border: 1px solid rgba(245, 158, 11, 0.3);
+                        color: #fbbf24;
+                        font-size: 11px;
+                        font-family: 'JetBrains Mono', monospace;
+                        padding: 2px 6px;
+                        border-radius: 4px;
+                    }
+                    .endpoint-desc {
+                        font-size: 12px;
+                        color: var(--text-muted);
+                        display: block;
+                        margin-top: 3px;
+                    }
+                    .endpoint-actions {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                    }
+                    .test-btn {
+                        background: rgba(255, 255, 255, 0.08);
+                        border: 1px solid rgba(255, 255, 255, 0.16);
+                        color: #fff;
+                        padding: 6px 12px;
+                        border-radius: 6px;
+                        font-size: 12px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 5px;
+                        transition: all 0.2s;
+                    }
+                    .test-btn:hover {
+                        background: var(--primary);
+                        border-color: var(--primary);
+                        transform: translateY(-1px);
+                    }
+                    .copy-btn {
+                        background: transparent;
+                        border: 1px solid var(--border);
+                        color: var(--text-muted);
+                        padding: 6px 10px;
+                        border-radius: 6px;
+                        font-size: 12px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .copy-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.25); }
+                    /* Terminal Response Viewer */
+                    .terminal-box {
+                        margin-top: 20px;
+                        background: #020617;
+                        border: 1px solid rgba(56, 189, 248, 0.3);
+                        border-radius: 12px;
+                        padding: 16px 20px;
+                        display: none;
+                        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+                    }
+                    .terminal-header {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        margin-bottom: 10px;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                        padding-bottom: 8px;
+                    }
+                    .terminal-title {
+                        font-family: 'JetBrains Mono', monospace;
+                        font-size: 12px;
+                        color: #38bdf8;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                    }
+                    .terminal-content {
+                        font-family: 'JetBrains Mono', monospace;
+                        font-size: 12px;
+                        color: #e2e8f0;
+                        white-space: pre-wrap;
+                        max-height: 260px;
+                        overflow-y: auto;
+                        line-height: 1.5;
                     }
                 </style>
             </head>
@@ -538,7 +680,7 @@ public class HomeController {
                 <main>
                     <div class="hero-section">
                         <h1>Student Talent &amp; Academic Directory</h1>
-                        <p>Read-accessible to public. Data creation and deletion are strictly protected by Admin Access Control.</p>
+                        <p>Public read access for students &amp; visitors. Data modifications are secured by Admin Access Control.</p>
                     </div>
 
                     <!-- Statistics Bar -->
@@ -583,33 +725,233 @@ public class HomeController {
                         </div>
                     </div>
 
-                    <!-- API Developer Explorer -->
+                    <!-- =========================================================
+                         REST API Endpoints Console with Dedicated Admin Section
+                         ========================================================= -->
                     <div class="api-box">
-                        <h2>
-                            <span>&#x1F517; REST API Endpoints</span>
-                            <span style="font-size: 13px; font-weight: 500; color: var(--text-muted);">Click to test directly</span>
-                        </h2>
-                        <div class="api-endpoints-list">
-                            <a class="api-link" href="/students" target="_blank">
-                                <span><strong style="color: #38bdf8;">GET</strong> /students (Public)</span>
-                                <span>&rarr;</span>
-                            </a>
-                            <a class="api-link" href="/students/1" target="_blank">
-                                <span><strong style="color: #38bdf8;">GET</strong> /students/1 (Public)</span>
-                                <span>&rarr;</span>
-                            </a>
-                            <a class="api-link" href="/students/search?query=AI" target="_blank">
-                                <span><strong style="color: #38bdf8;">GET</strong> /students/search?query=AI</span>
-                                <span>&rarr;</span>
-                            </a>
-                            <a class="api-link" href="/students/stats" target="_blank">
-                                <span><strong style="color: #38bdf8;">GET</strong> /students/stats</span>
-                                <span>&rarr;</span>
-                            </a>
-                            <a class="api-link" href="/health" target="_blank">
-                                <span><strong style="color: #34d399;">GET</strong> /health</span>
-                                <span>&rarr;</span>
-                            </a>
+                        <div class="api-box-header">
+                            <div>
+                                <h2 style="font-size: 18px; margin-bottom: 4px;">&#x1F517; REST API Endpoints Console</h2>
+                                <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Interactive test suite for Public &amp; Admin-secured endpoints.</p>
+                            </div>
+                            <div class="api-tabs">
+                                <button class="api-tab-btn active" id="tabAdminBtn" onclick="switchApiTab('admin')">
+                                    <span>&#x1F451;</span> Admin Endpoints
+                                </button>
+                                <button class="api-tab-btn public-tab" id="tabPublicBtn" onclick="switchApiTab('public')">
+                                    <span>&#x1F310;</span> Public Endpoints
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Admin Endpoints Pane -->
+                        <div class="endpoints-container" id="adminEndpointsPane">
+                            <!-- POST /api/auth/login -->
+                            <div class="endpoint-card admin-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-post">POST</span>
+                                        <span class="endpoint-path">/api/auth/login</span>
+                                        <span class="header-pill">Body: { username, password }</span>
+                                    </div>
+                                    <span class="endpoint-desc">Admin login to generate active session token (Demo: <code>admin</code> / <code>admin123</code>)</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('POST', '/api/auth/login', false, { username: 'admin', password: 'admin123' })">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('POST', '/api/auth/login', false, { username: 'admin', password: 'admin123' })">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- GET /api/admin/system-info -->
+                            <div class="endpoint-card admin-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-get">GET</span>
+                                        <span class="endpoint-path">/api/admin/system-info</span>
+                                        <span class="header-pill">Header: X-Admin-Token</span>
+                                    </div>
+                                    <span class="endpoint-desc">Retrieve JVM memory, database status, and system diagnostic telemetry</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('GET', '/api/admin/system-info', true)">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('GET', '/api/admin/system-info', true)">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- GET /api/admin/endpoints -->
+                            <div class="endpoint-card admin-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-get">GET</span>
+                                        <span class="endpoint-path">/api/admin/endpoints</span>
+                                        <span class="header-pill">Header: X-Admin-Token</span>
+                                    </div>
+                                    <span class="endpoint-desc">Live JSON catalog of all registered endpoints and RBAC security levels</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('GET', '/api/admin/endpoints', true)">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('GET', '/api/admin/endpoints', true)">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- POST /students -->
+                            <div class="endpoint-card admin-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-post">POST</span>
+                                        <span class="endpoint-path">/students</span>
+                                        <span class="header-pill">Header: X-Admin-Token</span>
+                                    </div>
+                                    <span class="endpoint-desc">Enroll and persist a new student profile (10.0 scale GPA)</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('POST', '/students', true, { name: 'Devin Thorne', course: 'Artificial Intelligence', age: 22, gpa: 9.45, skills: 'PyTorch, Java, CUDA', status: 'Honor Roll' })">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('POST', '/students', true, { name: 'Devin Thorne', course: 'Artificial Intelligence', age: 22, gpa: 9.45, skills: 'PyTorch, Java, CUDA', status: 'Honor Roll' })">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- PUT /students/1 -->
+                            <div class="endpoint-card admin-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-put">PUT</span>
+                                        <span class="endpoint-path">/students/1</span>
+                                        <span class="header-pill">Header: X-Admin-Token</span>
+                                    </div>
+                                    <span class="endpoint-desc">Update student record details and recalculate academic standing</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('PUT', '/students/1', true, { name: 'Alex Vance', course: 'Autonomous AI Systems', age: 23, gpa: 9.80, status: 'Honor Roll' })">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('PUT', '/students/1', true, { name: 'Alex Vance', course: 'Autonomous AI Systems', age: 23, gpa: 9.80, status: 'Honor Roll' })">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- DELETE /students/{id} -->
+                            <div class="endpoint-card admin-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-delete">DELETE</span>
+                                        <span class="endpoint-path">/students/10</span>
+                                        <span class="header-pill">Header: X-Admin-Token</span>
+                                    </div>
+                                    <span class="endpoint-desc">Delete a student record permanently from the database</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('DELETE', '/students/10', true)">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('DELETE', '/students/10', true)">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- POST /api/auth/logout -->
+                            <div class="endpoint-card admin-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-post">POST</span>
+                                        <span class="endpoint-path">/api/auth/logout</span>
+                                        <span class="header-pill">Header: X-Admin-Token</span>
+                                    </div>
+                                    <span class="endpoint-desc">Invalidate active admin session and revoke access</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('POST', '/api/auth/logout', true)">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('POST', '/api/auth/logout', true)">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Public Endpoints Pane -->
+                        <div class="endpoints-container" id="publicEndpointsPane" style="display: none;">
+                            <!-- GET /students -->
+                            <div class="endpoint-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-get">GET</span>
+                                        <span class="endpoint-path">/students</span>
+                                        <span style="font-size: 11px; color: var(--emerald); font-weight: 600;">Public Access</span>
+                                    </div>
+                                    <span class="endpoint-desc">Retrieve list of all registered student profiles</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('GET', '/students', false)">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('GET', '/students', false)">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- GET /students/1 -->
+                            <div class="endpoint-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-get">GET</span>
+                                        <span class="endpoint-path">/students/1</span>
+                                        <span style="font-size: 11px; color: var(--emerald); font-weight: 600;">Public Access</span>
+                                    </div>
+                                    <span class="endpoint-desc">Fetch a single student record by their unique ID</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('GET', '/students/1', false)">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('GET', '/students/1', false)">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- GET /students/search?query=AI -->
+                            <div class="endpoint-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-get">GET</span>
+                                        <span class="endpoint-path">/students/search?query=AI</span>
+                                        <span style="font-size: 11px; color: var(--emerald); font-weight: 600;">Public Access</span>
+                                    </div>
+                                    <span class="endpoint-desc">Multi-field search across student names, majors, and skills</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('GET', '/students/search?query=AI', false)">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('GET', '/students/search?query=AI', false)">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- GET /students/stats -->
+                            <div class="endpoint-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-get">GET</span>
+                                        <span class="endpoint-path">/students/stats</span>
+                                        <span style="font-size: 11px; color: var(--emerald); font-weight: 600;">Public Access</span>
+                                    </div>
+                                    <span class="endpoint-desc">Live aggregate calculations (total enrollment, avg GPA, honors scholars)</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('GET', '/students/stats', false)">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('GET', '/students/stats', false)">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+
+                            <!-- GET /health -->
+                            <div class="endpoint-card">
+                                <div>
+                                    <div class="endpoint-left">
+                                        <span class="method-badge method-get">GET</span>
+                                        <span class="endpoint-path">/health</span>
+                                        <span style="font-size: 11px; color: var(--emerald); font-weight: 600;">Public Access</span>
+                                    </div>
+                                    <span class="endpoint-desc">Cloud health probe returning framework, database, and timestamp status</span>
+                                </div>
+                                <div class="endpoint-actions">
+                                    <button class="test-btn" onclick="executeApiTest('GET', '/health', false)">&#x26A1; Test</button>
+                                    <button class="copy-btn" onclick="copyCurlCmd('GET', '/health', false)">&#x1F4CB; cURL</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Interactive Response Terminal -->
+                        <div class="terminal-box" id="apiTerminalBox">
+                            <div class="terminal-header">
+                                <span class="terminal-title">
+                                    <span>&#x25B6;</span>
+                                    <span id="termUrl">HTTP Request</span>
+                                </span>
+                                <span style="font-size: 11px; color: #94a3b8;" id="termStatus">200 OK</span>
+                            </div>
+                            <div class="terminal-content" id="termOutput">{ ... }</div>
                         </div>
                     </div>
                 </main>
@@ -713,6 +1055,97 @@ public class HomeController {
                             statSecurity.textContent = 'Protected';
                             statSecurity.style.color = '#fff';
                         }
+                    }
+
+                    function switchApiTab(tab) {
+                        const adminBtn = document.getElementById('tabAdminBtn');
+                        const publicBtn = document.getElementById('tabPublicBtn');
+                        const adminPane = document.getElementById('adminEndpointsPane');
+                        const publicPane = document.getElementById('publicEndpointsPane');
+
+                        if (tab === 'admin') {
+                            adminBtn.classList.add('active');
+                            publicBtn.classList.remove('active');
+                            adminPane.style.display = 'flex';
+                            publicPane.style.display = 'none';
+                        } else {
+                            publicBtn.classList.add('active');
+                            adminBtn.classList.remove('active');
+                            publicPane.style.display = 'flex';
+                            adminPane.style.display = 'none';
+                        }
+                    }
+
+                    async function executeApiTest(method, url, requiresAdmin, bodyPayload) {
+                        if (requiresAdmin && !adminToken) {
+                            alert('Admin access required. Please sign in as Admin to test this endpoint.');
+                            openLoginModal();
+                            return;
+                        }
+
+                        const terminal = document.getElementById('apiTerminalBox');
+                        const termUrl = document.getElementById('termUrl');
+                        const termStatus = document.getElementById('termStatus');
+                        const termOutput = document.getElementById('termOutput');
+
+                        terminal.style.display = 'block';
+                        termUrl.textContent = `${method} ${url}`;
+                        termStatus.textContent = 'Executing...';
+                        termOutput.textContent = 'Sending HTTP request to Spring Boot backend...';
+
+                        const startTime = performance.now();
+                        const headers = { 'Content-Type': 'application/json' };
+                        if (requiresAdmin && adminToken) {
+                            headers['X-Admin-Token'] = adminToken;
+                        }
+
+                        const options = { method, headers };
+                        if (bodyPayload && (method === 'POST' || method === 'PUT')) {
+                            options.body = JSON.stringify(bodyPayload);
+                        }
+
+                        try {
+                            const res = await fetch(url, options);
+                            const duration = Math.round(performance.now() - startTime);
+                            const statusColor = res.ok ? '#34d399' : '#f87171';
+                            termStatus.innerHTML = `<span style="color: ${statusColor};">${res.status} ${res.statusText}</span> (${duration}ms)`;
+
+                            let data;
+                            const text = await res.text();
+                            try {
+                                data = JSON.parse(text);
+                                termOutput.textContent = JSON.stringify(data, null, 2);
+                            } catch (e) {
+                                termOutput.textContent = text || '(Empty Response Body)';
+                            }
+
+                            if (method === 'POST' && url === '/api/auth/login' && data && data.token) {
+                                adminToken = data.token;
+                                adminUser = data.fullName || data.username;
+                                localStorage.setItem('adminToken', adminToken);
+                                localStorage.setItem('adminUser', adminUser);
+                                updateAdminUI();
+                            }
+                            if (method === 'POST' || method === 'PUT' || method === 'DELETE') {
+                                loadStudents();
+                            }
+                        } catch (err) {
+                            termStatus.innerHTML = `<span style="color: #f87171;">Failed</span>`;
+                            termOutput.textContent = 'Network error executing request: ' + err.message;
+                        }
+                    }
+
+                    function copyCurlCmd(method, path, requiresAdmin, bodyPayload) {
+                        const baseUrl = window.location.origin;
+                        let cmd = `curl -X ${method} ${baseUrl}${path}`;
+                        if (requiresAdmin) {
+                            cmd += ` \\\n  -H "X-Admin-Token: ${adminToken || '<YOUR_ADMIN_TOKEN>'}"`;
+                        }
+                        if (bodyPayload) {
+                            cmd += ` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(bodyPayload)}'`;
+                        }
+                        navigator.clipboard.writeText(cmd);
+                        alert('cURL command copied to clipboard!');
                     }
 
                     function openLoginModal() {
