@@ -2,15 +2,19 @@
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Pamela1005/Java_Spring)
 
-A modern, full-stack ready RESTful API and visual directory built with **Spring Boot 3**, **Hibernate ORM**, **Spring Data JPA**, and **H2 In-Memory Database**.
+A modern, full-stack ready RESTful API and visual directory built with **Spring Boot 3**, **Hibernate ORM**, **Spring Data JPA**, **Role-Based Admin Access Control**, and **H2 In-Memory Database**.
 
-## ✨ What's New & Appealing
+## ✨ Features & Architecture
 
-- **🎨 Modern Dark Web Dashboard**: Visit the root URL (`/`) for a sleek, glassmorphic UI with real-time statistics, search, filtering, and student portfolio cards.
-- **⚡ Instant Real-Time Search**: Search through students by name, course, or skills (e.g., *PyTorch*, *Quantum*, *Spring Boot*) in real time.
-- **➕ Interactive Student Enrollment**: Add and delete students directly from the web interface via live REST API calls.
-- **📊 Academic Analytics**: Live statistics counters for total enrollment, average GPA, honors scholars, and database engine health.
-- **🎓 Rich Academic Profiles**: Each student record now includes GPA, status (*Honor Roll, Research Fellow, Interning*), skills list, email, and GitHub links.
+- **🔒 Role-Based Admin Access Control**: Read operations (`GET`) are publicly accessible to viewers and students. Data mutations (`POST`, `PUT`, `DELETE`) are strictly secured and require Admin authentication (`X-Admin-Token`).
+- **👑 Pre-Configured Admin Account**:
+  - **Username**: `admin`
+  - **Password**: `admin123`
+- **🎨 Modern Dark Web Dashboard**: Interactive UI at `/` with real-time statistics, search, filtering, and student portfolio cards.
+- **⚡ Instant Real-Time Search**: Search students by name, course, or skills (e.g., *PyTorch*, *Quantum*, *Spring Boot*) in real time.
+- **➕ Interactive Admin Modal**: Sign in as Admin directly from the UI to unlock student enrollment and record deletion.
+- **📊 Academic Analytics**: Live statistics counters for total enrollment, average GPA, honors scholars, and security status.
+- **🎓 Rich Academic Profiles**: Profiles include GPA, academic status (*Honor Roll, Research Fellow, Interning*), skills chips, email, and GitHub links.
 - **🚀 Cloud-Ready for Render**: Preconfigured with `Dockerfile`, dynamic port binding (`server.port=${PORT:8080}`), and `render.yaml`.
 
 ---
@@ -26,13 +30,16 @@ A modern, full-stack ready RESTful API and visual directory built with **Spring 
 └── src/main/
     ├── java/com/example/demo/
     │   ├── model/
+    │   │   ├── AdminUser.java            # Hibernate @Entity for Admin credentials
     │   │   └── Student.java              # Hibernate @Entity (Rich Academic Profile)
     │   ├── repository/
-    │   │   └── StudentRepository.java    # Spring Data JPA Repository (Derived & JPQL Queries)
+    │   │   ├── AdminUserRepository.java  # Admin JPA Repository
+    │   │   └── StudentRepository.java    # Spring Data JPA Repository (Derived & JPQL)
     │   ├── controller/
+    │   │   ├── AuthController.java       # Admin Authentication & Token Sessions
     │   │   ├── HomeController.java       # Visual Dashboard UI & /health
-    │   │   └── StudentController.java    # Full REST API Endpoints & /stats
-    │   └── StudentApplication.java       # Main entry point & 10 diverse seed profiles
+    │   │   └── StudentController.java    # Protected REST API Endpoints & /stats
+    │   └── StudentApplication.java       # Main entry point & data seeder
     └── resources/
         └── application.properties        # Database & Hibernate configurations
 ```
@@ -67,6 +74,7 @@ Click the **Deploy to Render** button above, or:
 
 ## API Endpoints
 
+### Public Endpoints
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/` | Visual interactive web dashboard |
@@ -74,21 +82,29 @@ Click the **Deploy to Render** button above, or:
 | `GET` | `/students/{id}` | Get specific student by ID |
 | `GET` | `/students/search?query={q}` | Advanced search across name, course, and skills |
 | `GET` | `/students/stats` | Real-time aggregate statistics (total, avg GPA, honors) |
-| `POST` | `/students` | Enroll a new student |
-| `PUT` | `/students/{id}` | Update existing student |
-| `DELETE` | `/students/{id}` | Delete a student |
 | `GET` | `/health` | System health status JSON |
 
-### Sample JSON Request Body (POST / PUT)
+### Admin Protected Endpoints (Requires `X-Admin-Token` Header)
+| Method | Endpoint | Header Required | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/login` | None | Sign in (`admin` / `admin123`) to receive token |
+| `POST` | `/students` | `X-Admin-Token: <token>` | Enroll a new student |
+| `PUT` | `/students/{id}` | `X-Admin-Token: <token>` | Update an existing student |
+| `DELETE` | `/students/{id}` | `X-Admin-Token: <token>` | Delete a student |
+
+### Admin Login Example (cURL)
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username": "admin", "password": "admin123"}'
+```
+Response:
 ```json
 {
-  "name": "Samantha Wu",
-  "course": "Artificial Intelligence",
-  "age": 22,
-  "gpa": 3.95,
-  "skills": "PyTorch, Computer Vision, Python, Java",
-  "status": "Honor Roll",
-  "github": "https://github.com/samanthawu"
+  "success": true,
+  "token": "ADM-xxxx-xxxx-xxxx",
+  "username": "admin",
+  "role": "ADMIN"
 }
 ```
 
@@ -99,4 +115,4 @@ Click the **Deploy to Render** button above, or:
 1. Open `http://localhost:8080/h2-console` (or `https://<your-render-url>/h2-console`).
 2. Set **JDBC URL** to: `jdbc:h2:mem:studentdb`
 3. Set **User Name** to: `sa` (password is empty).
-4. Click **Connect** to run SQL queries on the `STUDENTS` table created by Hibernate.
+4. Click **Connect** to run SQL queries on the `STUDENTS` and `ADMIN_USERS` tables created by Hibernate.

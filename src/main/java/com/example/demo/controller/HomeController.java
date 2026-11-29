@@ -35,7 +35,8 @@ public class HomeController {
                         --text: #f3f4f6;
                         --text-muted: #9ca3af;
                         --emerald: #10b981;
-                        --emerald-glow: rgba(16, 185, 129, 0.2);
+                        --amber: #f59e0b;
+                        --amber-glow: rgba(245, 158, 11, 0.25);
                     }
                     * { margin: 0; padding: 0; box-sizing: border-box; }
                     body {
@@ -60,6 +61,8 @@ public class HomeController {
                         display: flex;
                         align-items: center;
                         justify-content: space-between;
+                        flex-wrap: wrap;
+                        gap: 12px;
                     }
                     .logo-group {
                         display: flex;
@@ -89,6 +92,11 @@ public class HomeController {
                         color: var(--text-muted);
                         display: block;
                     }
+                    .nav-actions {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
                     .badge-online {
                         display: inline-flex;
                         align-items: center;
@@ -100,6 +108,18 @@ public class HomeController {
                         border-radius: 9999px;
                         font-size: 12px;
                         font-weight: 600;
+                    }
+                    .badge-admin {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        background: rgba(245, 158, 11, 0.15);
+                        border: 1px solid rgba(245, 158, 11, 0.4);
+                        color: #fbbf24;
+                        padding: 6px 12px;
+                        border-radius: 9999px;
+                        font-size: 12px;
+                        font-weight: 700;
                     }
                     .pulse-dot {
                         width: 8px;
@@ -224,7 +244,7 @@ public class HomeController {
                     }
                     .btn-secondary {
                         background: rgba(255, 255, 255, 0.05);
-                        border: 1px solid var(--border);
+                        border: 1fr solid var(--border);
                         color: var(--text);
                         padding: 10px 16px;
                         border-radius: 8px;
@@ -240,6 +260,25 @@ public class HomeController {
                     .btn-secondary:hover {
                         background: rgba(255, 255, 255, 0.1);
                         border-color: rgba(255, 255, 255, 0.2);
+                    }
+                    .btn-admin {
+                        background: linear-gradient(135deg, #f59e0b, #d97706);
+                        color: #fff;
+                        border: none;
+                        padding: 8px 16px;
+                        border-radius: 8px;
+                        font-size: 13px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        box-shadow: 0 4px 12px var(--amber-glow);
+                        transition: all 0.2s;
+                    }
+                    .btn-admin:hover {
+                        transform: translateY(-1px);
+                        box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
                     }
                     /* Students Grid */
                     .students-grid {
@@ -371,7 +410,7 @@ public class HomeController {
                         background: rgba(239, 68, 68, 0.1);
                         border-color: rgba(239, 68, 68, 0.2);
                     }
-                    /* Modal */
+                    /* Modals */
                     .modal-overlay {
                         position: fixed;
                         top: 0; left: 0; right: 0; bottom: 0;
@@ -424,6 +463,15 @@ public class HomeController {
                         gap: 10px;
                         margin-top: 20px;
                     }
+                    .security-notice {
+                        background: rgba(245, 158, 11, 0.1);
+                        border: 1px solid rgba(245, 158, 11, 0.3);
+                        padding: 10px 14px;
+                        border-radius: 8px;
+                        font-size: 12px;
+                        color: #fbbf24;
+                        margin-bottom: 16px;
+                    }
                     /* API Reference Box */
                     .api-box {
                         margin-top: 48px;
@@ -474,12 +522,15 @@ public class HomeController {
                                 <span class="brand-tag">Spring Boot 3.3.5 &bull; Hibernate 6.5</span>
                             </div>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="nav-actions">
                             <span class="badge-online">
                                 <span class="pulse-dot"></span>
                                 Live on Cloud
                             </span>
-                            <a class="btn-secondary" href="/h2-console" target="_blank">&#x1F5C4; H2 DB Console</a>
+                            <div id="adminStatusGroup">
+                                <button class="btn-admin" onclick="openLoginModal()">&#x1F512; Admin Login</button>
+                            </div>
+                            <a class="btn-secondary" href="/h2-console" target="_blank">&#x1F5C4; DB Console</a>
                         </div>
                     </div>
                 </header>
@@ -487,7 +538,7 @@ public class HomeController {
                 <main>
                     <div class="hero-section">
                         <h1>Student Talent &amp; Academic Directory</h1>
-                        <p>Powered by Spring Data JPA and Hibernate ORM with real-time transactional database persistence.</p>
+                        <p>Read-accessible to public. Data creation and deletion are strictly protected by Admin Access Control.</p>
                     </div>
 
                     <!-- Statistics Bar -->
@@ -508,9 +559,9 @@ public class HomeController {
                             <div class="stat-sub">GPA &ge; 3.90</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-title">Database Engine</div>
-                            <div class="stat-value" style="font-size: 20px; font-family: monospace;">Hibernate</div>
-                            <div class="stat-sub">Jakarta Persistence API</div>
+                            <div class="stat-title">Security Status</div>
+                            <div class="stat-value" style="font-size: 20px; font-family: monospace;" id="stat-security">Protected</div>
+                            <div class="stat-sub" id="stat-role">Role: Guest Viewer</div>
                         </div>
                     </div>
 
@@ -520,7 +571,7 @@ public class HomeController {
                             <span class="search-icon">&#x1F50D;</span>
                             <input type="text" id="searchInput" placeholder="Search by name, major, or skills (e.g. PyTorch, AI, Java)..." oninput="filterStudents()">
                         </div>
-                        <button class="btn-primary" onclick="openModal()">
+                        <button class="btn-primary" onclick="handleNewStudentClick()">
                             <span>+</span> Add New Student
                         </button>
                     </div>
@@ -540,11 +591,11 @@ public class HomeController {
                         </h2>
                         <div class="api-endpoints-list">
                             <a class="api-link" href="/students" target="_blank">
-                                <span><strong style="color: #38bdf8;">GET</strong> /students</span>
+                                <span><strong style="color: #38bdf8;">GET</strong> /students (Public)</span>
                                 <span>&rarr;</span>
                             </a>
                             <a class="api-link" href="/students/1" target="_blank">
-                                <span><strong style="color: #38bdf8;">GET</strong> /students/1</span>
+                                <span><strong style="color: #38bdf8;">GET</strong> /students/1 (Public)</span>
                                 <span>&rarr;</span>
                             </a>
                             <a class="api-link" href="/students/search?query=AI" target="_blank">
@@ -563,10 +614,36 @@ public class HomeController {
                     </div>
                 </main>
 
+                <!-- Admin Login Modal -->
+                <div class="modal-overlay" id="loginModal">
+                    <div class="modal-card">
+                        <h2>&#x1F512; Admin Authentication</h2>
+                        <div class="security-notice">
+                            <strong>Admin Credentials Required:</strong> Sign in to create, edit, or delete student academic records.
+                            <br><small style="opacity: 0.85;">Demo Admin: <code>admin</code> &bull; Password: <code>admin123</code></small>
+                        </div>
+                        <form id="loginForm" onsubmit="handleLogin(event)">
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="adminUsername" value="admin" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="adminPassword" value="admin123" required>
+                            </div>
+                            <div id="loginError" style="color: #f87171; font-size: 13px; margin-bottom: 12px; display: none;"></div>
+                            <div class="modal-actions">
+                                <button type="button" class="btn-secondary" onclick="closeLoginModal()">Cancel</button>
+                                <button type="submit" class="btn-admin">&#x2714; Sign In as Admin</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
                 <!-- Add Student Modal -->
                 <div class="modal-overlay" id="addModal">
                     <div class="modal-card">
-                        <h2>Enroll New Student</h2>
+                        <h2>Enroll New Student (Admin)</h2>
                         <form id="studentForm" onsubmit="submitStudent(event)">
                             <div class="form-group">
                                 <label>Full Name</label>
@@ -610,6 +687,98 @@ public class HomeController {
 
                 <script>
                     let allStudents = [];
+                    let adminToken = localStorage.getItem('adminToken') || '';
+                    let adminUser = localStorage.getItem('adminUser') || '';
+
+                    function updateAdminUI() {
+                        const adminGroup = document.getElementById('adminStatusGroup');
+                        const statRole = document.getElementById('stat-role');
+                        const statSecurity = document.getElementById('stat-security');
+
+                        if (adminToken) {
+                            adminGroup.innerHTML = `
+                                <span class="badge-admin">&#x1F451; Admin: ${escapeHtml(adminUser || 'Admin')}</span>
+                                <button class="btn-secondary" onclick="handleLogout()" style="padding: 6px 12px; font-size: 12px;">Logout</button>
+                            `;
+                            statRole.textContent = 'Role: Administrator';
+                            statRole.style.color = '#fbbf24';
+                            statSecurity.textContent = 'Admin Unlocked';
+                            statSecurity.style.color = '#34d399';
+                        } else {
+                            adminGroup.innerHTML = `
+                                <button class="btn-admin" onclick="openLoginModal()">&#x1F512; Admin Login</button>
+                            `;
+                            statRole.textContent = 'Role: Guest Viewer';
+                            statRole.style.color = 'var(--emerald)';
+                            statSecurity.textContent = 'Protected';
+                            statSecurity.style.color = '#fff';
+                        }
+                    }
+
+                    function openLoginModal() {
+                        document.getElementById('loginError').style.display = 'none';
+                        document.getElementById('loginModal').classList.add('open');
+                    }
+
+                    function closeLoginModal() {
+                        document.getElementById('loginModal').classList.remove('open');
+                    }
+
+                    async function handleLogin(e) {
+                        e.preventDefault();
+                        const errBox = document.getElementById('loginError');
+                        errBox.style.display = 'none';
+
+                        const username = document.getElementById('adminUsername').value;
+                        const password = document.getElementById('adminPassword').value;
+
+                        try {
+                            const res = await fetch('/api/auth/login', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ username, password })
+                            });
+                            const data = await res.json();
+                            if (res.ok && data.token) {
+                                adminToken = data.token;
+                                adminUser = data.fullName || data.username;
+                                localStorage.setItem('adminToken', adminToken);
+                                localStorage.setItem('adminUser', adminUser);
+                                updateAdminUI();
+                                closeLoginModal();
+                                renderStudents(allStudents);
+                            } else {
+                                errBox.textContent = data.message || 'Invalid username or password';
+                                errBox.style.display = 'block';
+                            }
+                        } catch (err) {
+                            errBox.textContent = 'Network error connecting to backend.';
+                            errBox.style.display = 'block';
+                        }
+                    }
+
+                    async function handleLogout() {
+                        try {
+                            await fetch('/api/auth/logout', {
+                                method: 'POST',
+                                headers: { 'X-Admin-Token': adminToken }
+                            });
+                        } catch (err) {}
+                        adminToken = '';
+                        adminUser = '';
+                        localStorage.removeItem('adminToken');
+                        localStorage.removeItem('adminUser');
+                        updateAdminUI();
+                        renderStudents(allStudents);
+                    }
+
+                    function handleNewStudentClick() {
+                        if (!adminToken) {
+                            openLoginModal();
+                        } else {
+                            openModal();
+                        }
+                    }
 
                     async function loadStudents() {
                         try {
@@ -678,7 +847,7 @@ public class HomeController {
                                         <a href="mailto:${s.email}" class="email-link" title="${s.email}">&#x2709; ${escapeHtml(s.email)}</a>
                                         <div class="card-actions">
                                             ${s.github ? `<a href="${s.github}" target="_blank" class="icon-btn" title="GitHub Profile">&#x1F517; GitHub</a>` : ''}
-                                            <button class="icon-btn delete" onclick="deleteStudent(${s.id})" title="Delete student">&#x1F5D1;</button>
+                                            ${adminToken ? `<button class="icon-btn delete" onclick="deleteStudent(${s.id})" title="Delete student (Admin)">&#x1F5D1;</button>` : `<button class="icon-btn" onclick="openLoginModal()" title="Admin login required to delete">&#x1F512;</button>`}
                                         </div>
                                     </div>
                                 </div>
@@ -710,6 +879,12 @@ public class HomeController {
 
                     async function submitStudent(e) {
                         e.preventDefault();
+                        if (!adminToken) {
+                            closeModal();
+                            openLoginModal();
+                            return;
+                        }
+
                         const payload = {
                             name: document.getElementById('name').value,
                             course: document.getElementById('course').value,
@@ -722,13 +897,20 @@ public class HomeController {
                         try {
                             const res = await fetch('/students', {
                                 method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-Admin-Token': adminToken
+                                },
                                 body: JSON.stringify(payload)
                             });
                             if (res.ok) {
                                 closeModal();
                                 document.getElementById('studentForm').reset();
                                 loadStudents();
+                            } else if (res.status === 401) {
+                                alert('Admin session expired. Please log in again.');
+                                handleLogout();
+                                openLoginModal();
                             } else {
                                 alert('Failed to create student');
                             }
@@ -738,11 +920,22 @@ public class HomeController {
                     }
 
                     async function deleteStudent(id) {
-                        if (!confirm('Are you sure you want to delete student #' + id + '?')) return;
+                        if (!adminToken) {
+                            openLoginModal();
+                            return;
+                        }
+                        if (!confirm('Are you sure you want to delete student #' + id + '? (Admin Action)')) return;
                         try {
-                            const res = await fetch('/students/' + id, { method: 'DELETE' });
+                            const res = await fetch('/students/' + id, {
+                                method: 'DELETE',
+                                headers: { 'X-Admin-Token': adminToken }
+                            });
                             if (res.ok) {
                                 loadStudents();
+                            } else if (res.status === 401) {
+                                alert('Admin session expired. Please log in again.');
+                                handleLogout();
+                                openLoginModal();
                             }
                         } catch (err) {
                             alert('Error deleting student');
@@ -757,6 +950,7 @@ public class HomeController {
                     }
 
                     // Initial load
+                    updateAdminUI();
                     loadStudents();
                 </script>
             </body>
@@ -771,7 +965,7 @@ public class HomeController {
         status.put("framework", "Spring Boot 3.3.5");
         status.put("orm", "Hibernate 6.5.3 (Jakarta JPA)");
         status.put("database", "H2 In-Memory Database");
-        status.put("activeProfile", "default");
+        status.put("security", "Admin Token RBAC Protected");
         status.put("timestamp", System.currentTimeMillis());
         return status;
     }

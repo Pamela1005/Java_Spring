@@ -1,6 +1,8 @@
 package com.example.demo;
 
+import com.example.demo.model.AdminUser;
 import com.example.demo.model.Student;
+import com.example.demo.repository.AdminUserRepository;
 import com.example.demo.repository.StudentRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -19,12 +21,20 @@ public class StudentApplication {
         System.out.println(" Dashboard:  http://localhost:8080/");
         System.out.println(" Students:   http://localhost:8080/students");
         System.out.println(" H2 Console: http://localhost:8080/h2-console");
+        System.out.println(" Admin Login: admin / admin123");
         System.out.println("==================================================");
     }
 
     @Bean
-    public CommandLineRunner initDatabase(StudentRepository repo) {
+    public CommandLineRunner initDatabase(StudentRepository repo, AdminUserRepository adminRepo) {
         return args -> {
+            // Seed Default Admin User
+            if (!adminRepo.existsByUsername("admin")) {
+                adminRepo.save(new AdminUser("admin", "admin123", "ADMIN", "System Administrator"));
+                System.out.println(">> Seeded Admin User (username: 'admin', password: 'admin123') successfully!");
+            }
+
+            // Seed Student Profiles
             if (repo.count() == 0) {
                 List<Student> initialStudents = List.of(
                     new Student(

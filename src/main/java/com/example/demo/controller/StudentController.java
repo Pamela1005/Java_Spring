@@ -22,7 +22,19 @@ public class StudentController {
         this.repo = repo;
     }
 
-    // READ ALL: GET /students (supports optional search query)
+    /**
+     * Helper to verify admin permissions before allowing data mutation.
+     */
+    private void verifyAdminAccess(String token) {
+        if (!AuthController.isValidAdminToken(token)) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Access Denied: Admin privileges required to modify data. Please login with admin credentials."
+            );
+        }
+    }
+
+    // READ ALL: GET /students (Public Access)
     @GetMapping
     public List<Student> getAllStudents(@RequestParam(required = false) String search) {
         if (search != null && !search.trim().isEmpty()) {
@@ -31,7 +43,7 @@ public class StudentController {
         return repo.findAll();
     }
 
-    // READ BY ID: GET /students/{id}
+    // READ BY ID: GET /students/{id} (Public Access)
     @GetMapping("/{id}")
     public ResponseEntity<Student> getStudentById(@PathVariable Integer id) {
         return repo.findById(id)
@@ -40,7 +52,7 @@ public class StudentController {
                         HttpStatus.NOT_FOUND, "Student not found with ID: " + id));
     }
 
-    // SEARCH: GET /students/search?query=AI
+    // SEARCH: GET /students/search?query=AI (Public Access)
     @GetMapping("/search")
     public List<Student> searchStudents(
             @RequestParam(required = false) String query,
@@ -54,7 +66,7 @@ public class StudentController {
         return repo.findAll();
     }
 
-    // LIVE STATS: GET /students/stats
+    // LIVE STATS: GET /students/stats (Public Access)
     @GetMapping("/stats")
     public Map<String, Object> getStudentStats() {
         List<Student> all = repo.findAll();
@@ -74,9 +86,14 @@ public class StudentController {
         return stats;
     }
 
-    // CREATE: POST /students
+    // CREATE: POST /students (ADMIN ONLY)
     @PostMapping
-    public ResponseEntity<Student> createStudent(@RequestBody Student s) {
+    public ResponseEntity<Student> createStudent(
+            @RequestHeader(value = "X-Admin-Token", required = false) String adminToken,
+            @RequestBody Student s) {
+
+        verifyAdminAccess(adminToken);
+
         if (s.getEmail() == null || s.getEmail().isEmpty()) {
             s.setEmail(s.getName().toLowerCase().replace(" ", ".") + "@university.edu");
         }
@@ -94,11 +111,14 @@ public class StudentController {
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
     }
 
-    // UPDATE: PUT /students/{id}
+    // UPDATE: PUT /students/{id} (ADMIN ONLY)
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(
+            @RequestHeader(value = "X-Admin-Token", required = false) String adminToken,
             @PathVariable Integer id,
             @RequestBody Student updated) {
+
+        verifyAdminAccess(adminToken);
 
         Student existing = repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
@@ -116,9 +136,14 @@ public class StudentController {
         return ResponseEntity.ok(repo.save(existing));
     }
 
-    // DELETE: DELETE /students/{id}
+    // DELETE: DELETE /students/{id} (ADMIN ONLY)
     @DeleteMapping("/{id}")
-    public ResponseEntity<Map<String, Object>> deleteStudent(@PathVariable Integer id) {
+    public ResponseEntity<Map<String, Object>> deleteStudent(
+            @RequestHeader(value = "X-Admin-Token", required = false) String adminToken,
+            @PathVariable Integer id) {
+
+        verifyAdminAccess(adminToken);
+
         if (!repo.existsById(id)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Student not found with ID: " + id);
@@ -127,7 +152,7 @@ public class StudentController {
 
         Map<String, Object> response = new HashMap<>();
         response.put("deleted", true);
-        response.put("message", "Student with ID " + id + " was deleted successfully.");
+        response.put("message", "Student with ID " + id + " was deleted successfully by Admin.");
         return ResponseEntity.ok(response);
     }
 }
