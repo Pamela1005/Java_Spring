@@ -1,5 +1,7 @@
 # Student Management System - Spring Boot & Hibernate
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Pamela1005/Java_Spring)
+
 A full-stack ready RESTful API built with **Spring Boot 3**, **Hibernate ORM**, **Spring Data JPA**, and **H2 In-Memory Database**.
 
 ## Features

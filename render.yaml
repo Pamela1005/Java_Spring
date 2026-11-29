@@ -1,8 +1,12 @@
 services:
   - type: web
-    name: java-spring-student-api
+    name: student-spring-hibernate
     runtime: docker
     plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000
